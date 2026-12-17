@@ -16,6 +16,7 @@
   --bg:#f4f6fb;
   --text:#1b2340;
   --muted:#5a6380;
+  --wa:#1eb954;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -63,11 +64,7 @@ header .wrap{
   border-radius:6px;
   flex-shrink:0;
 }
-.logo span{
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
+.logo span{white-space:nowrap}
 nav{display:flex;align-items:center;flex-shrink:0}
 nav a{
   text-decoration:none;
@@ -152,19 +149,21 @@ nav a:hover{color:var(--gold)}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-height:44px;
-  padding:11px 18px;
+  min-height:42px;
+  padding:10px 18px;
   border-radius:30px;
   font-weight:700;
   text-decoration:none;
   border:none;
   cursor:pointer;
   font-size:.94rem;
+  white-space:nowrap;
   transition:transform .15s,opacity .2s;
 }
 .btn:active{transform:scale(.98)}
 .btn-gold{background:var(--gold);color:var(--navy)}
-.btn-wa{background:#25d366;color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa-inv{background:#fff;color:var(--wa);border:2px solid #fff}
 .btn-outline{border:2px solid #fff;color:#fff;background:transparent}
 
 /* Sections */
@@ -320,7 +319,7 @@ footer{
   position:fixed;
   right:14px;
   bottom:14px;
-  background:#25d366;
+  background:var(--wa);
   color:#fff;
   width:48px;
   height:48px;
@@ -344,11 +343,18 @@ footer{
   nav a:not(.cta){display:none}
   .logo{font-size:.95rem}
   .logo img{height:34px}
+  .logo .brand-full{display:none}
   .cta{padding:7px 12px;font-size:.8rem}
   .hero{padding:32px 0 74px}
   .hero:after{bottom:-24px;height:48px}
   .hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .hero .btns .btn:first-child{grid-column:1/-1}
+  .hero .btns .btn{
+    min-height:38px;
+    padding:8px 10px;
+    font-size:.8rem;
+    letter-spacing:-.2px;
+  }
   .routes,.contact-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
@@ -367,7 +373,7 @@ footer{
 
 <header>
   <div class="wrap">
-    <a href="#" class="logo"><img src="assets/logo.jpg" alt="Logo Putra Gumay Travel"><span>Putra Gumay Travel</span></a>
+    <a href="#" class="logo"><img src="assets/logo.jpg" alt="Logo Putra Gumay Travel"><span>Putra Gumay<span class="brand-full"> Travel</span></span></a>
     <nav>
       <a href="#layanan">Layanan</a>
       <a href="#rute">Rute</a>
@@ -387,7 +393,7 @@ footer{
       <div class="btns">
         <a href="#pesan" class="btn btn-gold">Pesan Tiket</a>
         <a href="https://wa.me/6289527162491" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp Jambi</a>
-        <a href="https://wa.me/6281261630780" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Palembang</a>
+        <a href="https://wa.me/6281261630780" target="_blank" rel="noopener" class="btn btn-wa-inv">WhatsApp Palembang</a>
       </div>
     </div>
     <img src="assets/armada.jpg" alt="Armada Putra Gumay Travel" class="armada">
@@ -482,7 +488,7 @@ footer{
         <div class="num">0812-6163-0780</div>
         <p class="pic">Nasir</p>
         <div class="cbtns">
-          <a class="btn btn-wa" href="https://wa.me/6281261630780" target="_blank" rel="noopener">Chat WA</a>
+          <a class="btn btn-wa-inv" href="https://wa.me/6281261630780" target="_blank" rel="noopener">Chat WA</a>
           <a class="btn btn-outline" href="tel:081261630780">Telepon</a>
         </div>
       </div>
@@ -495,39 +501,4 @@ footer{
 
 <script>
 const RUTE={
-  Jambi:["Tembesi","Mandiangin","Pauh","Sarolangun","Bangko","Kerinci","Bungo","Tebo","Rimbo","Dharmasraya","Solok","Padang","Sengeti","Rengat","Indragiri Hulu","Pangkalan Kerinci","Pelalawan","Kota Pekanbaru"],
-  Palembang:["Blitang","Lahat","Baturaja","Pagar Alam","Bengkulu","Tebing Tinggi","Martapura","Muara Dua","Sekayu","Lubuk Linggau","Lampung","Bangka","Kayu Agung","Muratara","Muara Enim","Tugumulyo"]
-};
-const WA={Jambi:{no:"6289527162491",nama:"Alex"},Palembang:{no:"6281261630780",nama:"Nasir"}};
-for(const k in RUTE){
-  document.getElementById("list"+k).innerHTML=RUTE[k].map(t=>`<li>${t}</li>`).join("");
-}
-const asal=document.getElementById("asal"),tujuan=document.getElementById("tujuan");
-function isiTujuan(){
-  tujuan.innerHTML=RUTE[asal.value].map(t=>`<option>${t}</option>`).join("")+"<option>Lainnya (tulis di catatan)</option>";
-}
-asal.onchange=isiTujuan;isiTujuan();
-const tgl=document.getElementById("tanggal");
-const today=new Date();
-const yyyy=today.getFullYear();
-const mm=String(today.getMonth()+1).padStart(2,"0");
-const dd=String(today.getDate()).padStart(2,"0");
-tgl.min=`${yyyy}-${mm}-${dd}`;
-document.getElementById("jenisLayanan").onchange=e=>{
-  document.getElementById("lblJumlah").textContent=e.target.value==="Kirim Paket"?"Jumlah Paket / Koli":"Jumlah Penumpang";
-};
-document.getElementById("yr").textContent=yyyy;
-document.getElementById("formPesan").onsubmit=e=>{
-  e.preventDefault();
-  const v=id=>document.getElementById(id).value.trim();
-  const a=WA[v("asal")];
-  const msg=`Halo ${a.nama}, saya mau pesan *Putra Gumay Travel*:%0A`+
-  [["Layanan",v("jenisLayanan")],["Nama",v("nama")],["No. HP",v("hp")],["Rute",v("asal")+" → "+v("tujuan")],["Tanggal",v("tanggal")],[document.getElementById("lblJumlah").textContent,v("jumlah")],["Alamat Jemput",v("alamat")],["Catatan",v("catatan")||"-"]]
-  .map(([k,x])=>`• ${k}: ${encodeURIComponent(x)}`).join("%0A");
-  const url=`https://wa.me/${a.no}?text=${msg}`,l=document.getElementById("waLink");
-  l.href=url;l.style.display="flex";l.textContent="Buka WhatsApp untuk kirim pesanan ke "+a.nama+" ➜";
-  try{const w=window.open(url,"_blank");if(w)l.textContent="Jika WhatsApp tidak terbuka, klik di sini ➜"}catch(_){}
-};
-</script>
-</body>
-</html>
+  Jambi:["Tembesi","Mandiangin","
