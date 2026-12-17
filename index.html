@@ -360,9 +360,9 @@ footer{
 @media(max-width:600px){
   section{padding:42px 0}
   form{grid-template-columns:1fr;padding:18px 14px}
-  .rbox ul{grid-template-columns:1fr 1fr;gap:6px 10px;font-size:.85rem}
+  .rbox ul{grid-template-columns:1fr 1fr;gap:6px 10px;font-size:.82rem}
 }
-@media(max-width:380px){
+@media(max-width:360px){
   .hero .btns{grid-template-columns:1fr}
   .g4{grid-template-columns:1fr}
   .rbox ul{grid-template-columns:1fr}
@@ -501,4 +501,39 @@ footer{
 
 <script>
 const RUTE={
-  Jambi:["Tembesi","Mandiangin","
+  Jambi:["Tembesi","Mandiangin","Pauh","Sarolangun","Bangko","Kerinci","Bungo","Tebo","Rimbo","Dharmasraya","Solok","Padang","Sengeti","Rengat","Indragiri Hulu","Pangkalan Kerinci","Pelalawan","Kota Pekanbaru"],
+  Palembang:["Blitang","Lahat","Baturaja","Pagar Alam","Bengkulu","Tebing Tinggi","Martapura","Muara Dua","Sekayu","Lubuk Linggau","Lampung","Bangka","Kayu Agung","Muratara","Muara Enim","Tugumulyo"]
+};
+const WA={Jambi:{no:"6289527162491",nama:"Alex"},Palembang:{no:"6281261630780",nama:"Nasir"}};
+for(const k in RUTE){
+  document.getElementById("list"+k).innerHTML=RUTE[k].map(t=>`<li>${k} – ${t}</li>`).join("");
+}
+const asal=document.getElementById("asal"),tujuan=document.getElementById("tujuan");
+function isiTujuan(){
+  tujuan.innerHTML=RUTE[asal.value].map(t=>`<option>${t}</option>`).join("")+"<option>Lainnya (tulis di catatan)</option>";
+}
+asal.onchange=isiTujuan;isiTujuan();
+const tgl=document.getElementById("tanggal");
+const today=new Date();
+const yyyy=today.getFullYear();
+const mm=String(today.getMonth()+1).padStart(2,"0");
+const dd=String(today.getDate()).padStart(2,"0");
+tgl.min=`${yyyy}-${mm}-${dd}`;
+document.getElementById("jenisLayanan").onchange=e=>{
+  document.getElementById("lblJumlah").textContent=e.target.value==="Kirim Paket"?"Jumlah Paket / Koli":"Jumlah Penumpang";
+};
+document.getElementById("yr").textContent=yyyy;
+document.getElementById("formPesan").onsubmit=e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const a=WA[v("asal")];
+  const msg=`Halo ${a.nama}, saya mau pesan *Putra Gumay Travel*:%0A`+
+  [["Layanan",v("jenisLayanan")],["Nama",v("nama")],["No. HP",v("hp")],["Rute",v("asal")+" → "+v("tujuan")],["Tanggal",v("tanggal")],[document.getElementById("lblJumlah").textContent,v("jumlah")],["Alamat Jemput",v("alamat")],["Catatan",v("catatan")||"-"]]
+  .map(([k,x])=>`• ${k}: ${encodeURIComponent(x)}`).join("%0A");
+  const url=`https://wa.me/${a.no}?text=${msg}`,l=document.getElementById("waLink");
+  l.href=url;l.style.display="flex";l.textContent="Buka WhatsApp untuk kirim pesanan ke "+a.nama+" ➜";
+  try{const w=window.open(url,"_blank");if(w)l.textContent="Jika WhatsApp tidak terbuka, klik di sini ➜"}catch(_){}
+};
+</script>
+</body>
+</html>
