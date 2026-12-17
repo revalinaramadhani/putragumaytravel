@@ -216,7 +216,7 @@ h2{
 .rbox h3{
   background:var(--navy);
   color:#fff;
-  padding:12px 16px;
+  padding:12px 18px;
   letter-spacing:.8px;
   font-size:1rem;
 }
@@ -224,14 +224,14 @@ h2{
   list-style:none;
   display:grid;
   grid-template-columns:1fr 1fr;
-  padding:14px 16px;
-  gap:8px 12px;
+  padding:16px 20px;
+  gap:8px 18px;
 }
 .rbox li{
-  font-size:.9rem;
-  padding-left:18px;
+  font-size:.92rem;
+  padding-left:20px;
   position:relative;
-  line-height:1.4;
+  line-height:1.45;
 }
 .rbox li:before{
   content:"➜";
@@ -239,7 +239,7 @@ h2{
   left:0;
   top:0;
   color:var(--orange);
-  font-size:.82rem;
+  font-size:.85rem;
 }
 
 /* Poster */
@@ -338,6 +338,7 @@ footer{
 }
 @media(max-width:800px){
   .heroin{grid-template-columns:1fr;gap:20px}
+  .routes{grid-template-columns:1fr}
 }
 @media(max-width:700px){
   nav a:not(.cta){display:none}
@@ -355,17 +356,21 @@ footer{
     font-size:.8rem;
     letter-spacing:-.2px;
   }
-  .routes,.contact-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .rbox ul{
+    grid-template-columns:1fr;
+    padding:14px 18px;
+    gap:7px;
+  }
+  .rbox li{font-size:.9rem}
 }
 @media(max-width:600px){
   section{padding:42px 0}
   form{grid-template-columns:1fr;padding:18px 14px}
-  .rbox ul{grid-template-columns:1fr 1fr;gap:6px 10px;font-size:.82rem}
 }
 @media(max-width:360px){
   .hero .btns{grid-template-columns:1fr}
   .g4{grid-template-columns:1fr}
-  .rbox ul{grid-template-columns:1fr}
 }
 </style>
 </head>
