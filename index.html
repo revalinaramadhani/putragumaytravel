@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Putra Gumay Travel – Carter, Sewa & Pengiriman Paket</title>
+<meta name="claude:search" content="Website travel Putra Gumay Travel dengan rute Jambi dan Palembang, layanan carter, sewa mobil dan kirim paket. Pengunjung mengisi form pemesanan yang dikirim ke WhatsApp admin. Tampilan biru navy, emas dan merah putih seperti poster travel.">
+<meta name="description" content="Putra Gumay Travel (PT. Raffie Putra Gumay) – travel Jambi & Palembang, carter, sewa mobil dan pengiriman paket. Aman, nyaman, tepat waktu.">
+<style>
+:root{--navy:#0b2a6b;--navy2:#123a8c;--gold:#f5b81c;--red:#d71920;--orange:#f26a21;--bg:#f4f6fb;--text:#1b2340}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none}
+.logo b{background:#fff;color:var(--navy);border-radius:8px;padding:2px 8px;font-style:italic;border-bottom:3px solid var(--orange)}
+nav a{text-decoration:none;margin-left:20px;font-size:.95rem;opacity:.9}
+nav a:hover{color:var(--gold)}
+@media(max-width:700px){nav a:not(.cta){display:none}}
+.cta{background:var(--gold);color:var(--navy)!important;padding:8px 16px;border-radius:30px;font-weight:700;opacity:1!important}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1e5bc6 100%);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-40px;height:90px;background:linear-gradient(90deg,var(--red) 0 50%,#fff 50% 100%);transform:rotate(-2deg);opacity:.95}
+.heroin{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;position:relative;z-index:1}.armada{width:100%;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}@media(max-width:800px){.heroin{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;font-weight:900;font-style:italic}
+.hero h1 span{color:var(--gold)}
+.hero .pt{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;padding:4px 14px;border-radius:4px;margin:14px 0}
+.hero p.lead{font-size:1.15rem;font-weight:600;letter-spacing:.5px}
+.hero .btns{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:30px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-size:1rem}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-wa{background:#25d366;color:#fff}
+.btn-outline{border:2px solid #fff;color:#fff}
+section{padding:60px 0}
+h2{text-align:center;color:var(--navy);font-size:1.9rem;margin-bottom:8px}
+.sub{text-align:center;color:#5a6380;margin-bottom:34px}
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 18px rgba(11,42,107,.08);text-align:center}
+.card .ic{font-size:2.2rem;width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;border:3px solid var(--gold)}
+.card h3{color:var(--navy);margin-bottom:6px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.rbox{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(11,42,107,.08)}
+.rbox h3{background:var(--navy);color:#fff;padding:12px 18px;letter-spacing:1px}
+.rbox ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;padding:14px 18px;gap:6px 14px}
+.rbox li{font-size:.92rem;padding-left:18px;position:relative}
+.rbox li:before{content:"➜";position:absolute;left:0;color:var(--orange)}
+#pesan{background:#fff}
+form{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--bg);padding:28px;border-radius:16px;border-top:5px solid var(--gold)}
+form .full{grid-column:1/-1}
+label{font-weight:600;font-size:.9rem;color:var(--navy);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd2e3;border-radius:8px;font-size:1rem;font-family:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+@media(max-width:600px){form{grid-template-columns:1fr}.rbox ul{grid-template-columns:1fr}}
+.note{font-size:.85rem;color:#5a6380}
+.contact{background:var(--navy);color:#fff}
+.contact h2{color:#fff}.contact .sub{color:#c9d3ef}
+.ccard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:24px;text-align:center}
+.ccard h3{color:var(--gold)}
+.ccard .num{font-size:1.4rem;font-weight:800;margin:6px 0 14px}
+footer{background:#071c4a;color:#9fb0d8;text-align:center;padding:20px;font-size:.9rem}
+.float-wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 4px 14px rgba(0,0,0,.3);text-decoration:none;z-index:20}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo"><img src="assets/logo.jpg" alt="Logo PG" style="height:44px;border-radius:6px"> Putra Gumay Travel</a>
+    <nav>
+      <a href="#layanan">Layanan</a>
+      <a href="#rute">Rute</a>
+      <a href="#kontak">Kontak</a>
+      <a href="#pesan" class="cta">Pesan Sekarang</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap heroin"><div>
+    <h1>PUTRA GUMAY<br><span>TRAVEL</span></h1>
+    <div class="pt">PT. Raffie Putra Gumay</div>
+    <p class="lead">CARTERAN, SEWA DAN PENGIRIMAN PAKET</p>
+    <p>Jambi – Palembang – Padang – Pekanbaru &amp; kota lainnya. Aman, nyaman, tepat waktu.</p>
+    <div class="btns">
+      <a href="#pesan" class="btn btn-gold">Pesan Tiket</a>
+      <a href="https://wa.me/6289527162491" target="_blank" class="btn btn-wa">WhatsApp Jambi</a>
+      <a href="https://wa.me/6281261630780" target="_blank" class="btn btn-outline">WhatsApp Palembang</a>
+    </div>
+  </div><img src="assets/armada.jpg" alt="Armada Putra Gumay Travel" class="armada"></div>
+</section>
+
+<section id="layanan">
+  <div class="wrap">
+    <h2>Kenapa Memilih Kami?</h2>
+    <p class="sub">Armada nyaman dengan pelayanan terbaik untuk setiap perjalanan Anda</p>
+    <div class="grid g4">
+      <div class="card"><div class="ic">🚗</div><h3>Aman &amp; Nyaman</h3><p>Armada terawat, AC dingin, sopir berpengalaman.</p></div>
+      <div class="card"><div class="ic">⏱️</div><h3>Tepat Waktu</h3><p>Jemput dan antar sesuai jadwal yang disepakati.</p></div>
+      <div class="card"><div class="ic">🤝</div><h3>Profesional</h3><p>Pelayanan ramah dan amanah sejak pemesanan.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>Harga Bersaing</h3><p>Tarif terjangkau untuk travel, carter &amp; sewa.</p></div>
+    </div>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card"><div class="ic">🧳</div><h3>Travel Reguler</h3><p>Antar-jemput door to door antarkota.</p></div>
+      <div class="card"><div class="ic">🚐</div><h3>Carter</h3><p>Satu mobil untuk rombongan / keluarga.</p></div>
+      <div class="card"><div class="ic">🔑</div><h3>Sewa Mobil</h3><p>Sewa harian dengan atau tanpa sopir.</p></div>
+      <div class="card"><div class="ic">📦</div><h3>Kirim Paket</h3><p>Pengiriman barang cepat &amp; aman.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rute" style="background:#eaf0fb">
+  <div class="wrap">
+    <h2>Tujuan Perjalanan</h2>
+    <p class="sub">Rute rutin dari Jambi dan Palembang</p>
+    <div class="routes">
+      <div class="rbox"><h3>DARI JAMBI</h3><ul id="listJambi"></ul></div>
+      <div class="rbox"><h3>DARI PALEMBANG</h3><ul id="listPalembang"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff"><div class="wrap"><h2>Brosur Kami</h2><p class="sub">Poster resmi Putra Gumay Travel</p><img src="assets/poster.jpg" alt="Poster Putra Gumay Travel" style="display:block;max-width:420px;width:100%;margin:0 auto;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.15)"></div></section>
+
+<section id="pesan">
+  <div class="wrap">
+    <h2>Form Pemesanan</h2>
+    <p class="sub">Isi form di bawah, pesanan langsung terkirim ke WhatsApp admin kami</p>
+    <form id="formPesan">
+      <div class="full">
+        <label>Jenis Layanan</label>
+        <select id="layanan" required>
+          <option>Travel Reguler</option><option>Carter</option><option>Sewa Mobil</option><option>Kirim Paket</option>
+        </select>
+      </div>
+      <div><label>Nama Lengkap</label><input id="nama" required placeholder="Nama Anda"></div>
+      <div><label>No. HP / WA</label><input id="hp" type="tel" required placeholder="08xxxxxxxxxx"></div>
+      <div><label>Kota Asal</label><select id="asal" required><option>Jambi</option><option>Palembang</option></select></div>
+      <div><label>Tujuan</label><select id="tujuan" required></select></div>
+      <div><label>Tanggal Berangkat</label><input id="tanggal" type="date" required></div>
+      <div><label id="lblJumlah">Jumlah Penumpang</label><input id="jumlah" type="number" min="1" value="1" required></div>
+      <div class="full"><label>Alamat Jemput</label><input id="alamat" required placeholder="Alamat lengkap penjemputan"></div>
+      <div class="full"><label>Catatan (opsional)</label><textarea id="catatan" rows="3" placeholder="Jam keberangkatan, isi paket, dll."></textarea></div>
+      <div class="full"><button class="btn btn-wa" type="submit" style="width:100%">Kirim Pesanan via WhatsApp</button>
+      <a id="waLink" class="btn btn-gold" target="_blank" style="display:none;width:100%;text-align:center;margin-top:10px"></a>
+      <p class="note" style="margin-top:8px">Pesanan dari Jambi dikirim ke Alex, dari Palembang ke Nasir.</p></div>
+    </form>
+  </div>
+</section>
+
+<section id="kontak" class="contact">
+  <div class="wrap">
+    <h2>Hubungi / Reservasi</h2>
+    <p class="sub">Telepon atau WhatsApp kami kapan saja</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <div class="ccard"><h3>JAMBI</h3><div class="num">0895-2716-2491</div><p>Alex Gumay</p><br>
+        <a class="btn btn-wa" href="https://wa.me/6289527162491" target="_blank">Chat WA</a> <a class="btn btn-outline" href="tel:089527162491">Telepon</a></div>
+      <div class="ccard"><h3>PALEMBANG</h3><div class="num">0812-6163-0780</div><p>Nasir</p><br>
+        <a class="btn btn-wa" href="https://wa.me/6281261630780" target="_blank">Chat WA</a> <a class="btn btn-outline" href="tel:081261630780">Telepon</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Putra Gumay Travel – PT. Raffie Putra Gumay · Amanah, Nyaman &amp; Tepat Waktu</footer>
+<a class="float-wa" href="https://wa.me/6289527162491" target="_blank" aria-label="WhatsApp">💬</a>
+
+<script>
+const RUTE={
+  Jambi:["Tembesi","Mandiangin","Pauh","Sarolangun","Bangko","Kerinci","Bungo","Tebo","Rimbo","Dharmasraya","Solok","Padang","Sengeti","Rengat","Indragiri Hulu","Pangkalan Kerinci","Pelalawan","Kota Pekanbaru"],
+  Palembang:["Blitang","Lahat","Baturaja","Pagar Alam","Bengkulu","Tebing Tinggi","Martapura","Muara Dua","Sekayu","Lubuk Linggau","Lampung","Bangka","Kayu Agung","Muratara","Muara Enim","Tugumulyo"]
+};
+const WA={Jambi:{no:"6289527162491",nama:"Alex"},Palembang:{no:"6281261630780",nama:"Nasir"}};
+for(const k in RUTE){document.getElementById("list"+k).innerHTML=RUTE[k].map(t=>`<li>${k} – ${t}</li>`).join("")}
+const asal=document.getElementById("asal"),tujuan=document.getElementById("tujuan");
+function isiTujuan(){tujuan.innerHTML=RUTE[asal.value].map(t=>`<option>${t}</option>`).join("")+"<option>Lainnya (tulis di catatan)</option>"}
+asal.onchange=isiTujuan;isiTujuan();
+const tgl=document.getElementById("tanggal");tgl.min=new Date().toISOString().split("T")[0];
+document.getElementById("layanan").onchange=e=>{document.getElementById("lblJumlah").textContent=e.target.value==="Kirim Paket"?"Jumlah Paket / Koli":"Jumlah Penumpang"};
+document.getElementById("yr").textContent=new Date().getFullYear();
+document.getElementById("formPesan").onsubmit=e=>{
+  e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+  const a=WA[v("asal")];
+  const msg=`Halo ${a.nama}, saya mau pesan *Putra Gumay Travel*:%0A`+
+  [["Layanan",v("layanan")],["Nama",v("nama")],["No. HP",v("hp")],["Rute",v("asal")+" → "+v("tujuan")],["Tanggal",v("tanggal")],[document.getElementById("lblJumlah").textContent,v("jumlah")],["Alamat Jemput",v("alamat")],["Catatan",v("catatan")||"-"]]
+  .map(([k,x])=>`• ${k}: ${encodeURIComponent(x)}`).join("%0A");
+  const url=`https://wa.me/${a.no}?text=${msg}`,l=document.getElementById("waLink");
+  l.href=url;l.style.display="block";l.textContent="Buka WhatsApp untuk kirim pesanan ke "+a.nama+" ➜";
+  try{const w=window.open(url,"_blank");if(w)l.textContent="Jika WhatsApp tidak terbuka, klik di sini ➜"}catch(_){}
+};
+</script>
+</body>
+</html>
